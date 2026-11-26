@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0b0f">
+  <title>NoxTune Sync</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">NOXTUNE</p>
+        <h1>Playlist sync desk</h1>
+        <p class="subtitle">YouTube decides what is ready. Search Spotify, add it there, then record the result.</p>
+      </div>
+      <div class="actions">
+        <button id="youtube-sync" class="primary">Refresh YouTube</button>
+        <button id="spotify-sync">Refresh Spotify</button>
+        <a id="spotify-connect" class="button" href="/auth/spotify/start">Connect Spotify</a>
+      </div>
+    </header>
+
+    <div id="notice" class="notice" hidden></div>
+    <section id="stats" class="stats" aria-label="Progress"></section>
+
+    <section class="workspace">
+      <div class="section-head">
+        <div>
+          <h2>Spotify review</h2>
+          <p id="sync-time" class="muted"></p>
+          <p id="playlist-parity" class="muted"></p>
+        </div>
+        <div class="filters" id="filters">
+          <button data-state="needs_review" class="active">Needs review</button>
+          <button data-state="complete">Complete</button>
+          <button data-state="unavailable">Unavailable</button>
+          <button data-state="not_youtube">Not on YouTube</button>
+        </div>
+      </div>
+      <div id="reviews" class="review-list"></div>
+    </section>
+
+    <section id="unmatched-section" class="workspace" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Unmatched YouTube entries</h2>
+          <p class="muted">Choose the corresponding CSV track before reviewing Spotify.</p>
+        </div>
+      </div>
+      <div id="unmatched" class="review-list"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
